@@ -1,0 +1,456 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum RoleCode {
+  CANDIDAT
+  DIRECTEUR_THESE
+  COMMISSION
+  DIRECTEUR_LABO
+  DIRECTEUR_CED
+  ADMIN
+}
+
+enum StatutSujet {
+  BROUILLON
+  SOUMIS
+  EN_ATTENTE_VALIDATION
+  VALIDE_LABO
+  VALIDE_CED
+  PUBLIE
+  REFUSE
+}
+
+enum StatutCandidature {
+  BROUILLON
+  SOUMISE
+  EN_COURS_EXAMEN
+  PRESELECTIONNEE
+  NON_PRESELECTIONNEE
+  ENTRETIEN_PROGRAMME
+  ADMISE
+  REFUSEE
+  INSCRIPTION_EN_COURS
+  INSCRITE
+}
+
+enum StatutInscription {
+  EN_ATTENTE_VERIFICATION
+  DOCUMENTS_VERIFIES
+  CONFIRMEE
+  REFUSEE
+}
+
+enum StatutReinscription {
+  BROUILLON
+  SOUMISE
+  AVIS_DIRECTEUR_FAVORABLE
+  AVIS_DIRECTEUR_DEFAVORABLE
+  VALIDE_LABO
+  REFUSE_LABO
+  VALIDE_CED
+  REFUSE_CED
+}
+
+enum DecisionEvaluation {
+  ADMIS
+  LISTE_ATTENTE
+  REFUSE
+}
+
+model Role {
+  id           Int           @id @default(autoincrement())
+  code         RoleCode      @unique
+  libelle      String        @db.VarChar(100)
+  description  String?       @db.Text
+  utilisateurs Utilisateur[]
+}
+
+model CED {
+  id           String        @id @default(cuid())
+  code         String        @unique @db.VarChar(32)
+  nom          String        @db.VarChar(255)
+  description  String?       @db.Text
+  directeurId  String?       @db.VarChar(64)
+  laboratoires Laboratoire[]
+  sujets       SujetThese[]
+  inscriptions Inscription[]
+  doctorants   Doctorant[]
+  createdAt    DateTime      @default(now())
+}
+
+model Laboratoire {
+  id            String        @id @default(cuid())
+  code          String        @unique @db.VarChar(32)
+  nom           String        @db.VarChar(255)
+  etablissement String        @db.VarChar(255)
+  cedId         String
+  ced           CED           @relation(fields: [cedId], references: [id], onDelete: Restrict)
+  directeurId   String?       @db.VarChar(64)
+  sujets        SujetThese[]
+  inscriptions  Inscription[]
+  doctorants    Doctorant[]
+  utilisateurs  Utilisateur[]
+  createdAt     DateTime      @default(now())
+
+  @@index([cedId])
+}
+
+model Utilisateur {
+  id                   String         @id @default(cuid())
+  email                String         @unique @db.VarChar(191)
+  nom                  String         @db.VarChar(120)
+  prenom               String         @db.VarChar(120)
+  roleId               Int
+  role                 Role           @relation(fields: [roleId], references: [id])
+  roleCode             RoleCode
+  estDoctorant         Boolean        @default(false)
+  estCompteDemo        Boolean        @default(false)
+  actif                Boolean        @default(true)
+  emailVerifie         Boolean        @default(false)
+  verificationTokenHash String?       @db.VarChar(255)
+  verificationTokenExpiresAt DateTime?
+  passwordHash         String?        @db.VarChar(255)
+  googleSub            String?        @unique @db.VarChar(191)
+  avatarUrl            String?        @db.VarChar(512)
+  telephone            String?        @db.VarChar(40)
+  dateNaissance        String?        @db.VarChar(20)
+  adresse              String?        @db.VarChar(255)
+  diplome              String?        @db.VarChar(191)
+  etablissementOrigine String?        @db.VarChar(191)
+  specialite           String?        @db.VarChar(191)
+  laboratoireId        String?
+  laboratoire          Laboratoire?   @relation(fields: [laboratoireId], references: [id], onDelete: SetNull)
+  cedId                String?        @db.VarChar(64)
+  derniereConnexion    DateTime?
+  createdAt            DateTime       @default(now())
+  updatedAt            DateTime       @updatedAt
+
+  sujetsProposes       SujetThese[]   @relation("DirecteurSujets")
+  candidatures         Candidature[]
+  documents            Document[]     @relation("ProprietaireDocuments")
+  preselections        Preselection[]
+  entretiensPlanifies  Entretien[]    @relation("PlanificateurEntretiens")
+  evaluations          Evaluation[]
+  inscriptions         Inscription[]  @relation("CandidatInscriptions")
+  doctorantProfil      Doctorant?     @relation("UserDoctorant")
+  doctorantsEncadres   Doctorant[]    @relation("DirecteurDoctorants")
+  validations          Validation[]
+  notifications        Notification[]
+  journauxAudit        JournalAudit[]
+
+  @@index([roleCode])
+  @@index([laboratoireId])
+}
+
+model Campagne {
+  id                String        @id @default(cuid())
+  code              String        @unique @db.VarChar(32)
+  titre             String        @db.VarChar(255)
+  anneeUniversitaire String       @db.VarChar(32)
+  dateOuverture     DateTime
+  dateCloture       DateTime
+  statut            String        @default("OUVERTE") @db.VarChar(32)
+  maxChoixSujets    Int           @default(3)
+  sujets            SujetThese[]
+  candidatures      Candidature[]
+  createdAt         DateTime      @default(now())
+}
+
+model Categorie {
+  id          String       @id @default(cuid())
+  code        String       @unique @db.VarChar(32)
+  nom         String       @unique @db.VarChar(191)
+  description String?      @db.Text
+  sujets      SujetThese[]
+  createdAt   DateTime     @default(now())
+}
+
+model SujetThese {
+  id              String        @id @default(cuid())
+  reference       String        @unique @db.VarChar(40)
+  titre           String        @db.VarChar(255)
+  description     String        @db.Text
+  motsCles        String?       @db.VarChar(255)
+  prerequis       String?       @db.Text
+  categorieId     String
+  categorie       Categorie     @relation(fields: [categorieId], references: [id], onDelete: Restrict)
+  laboratoireId   String
+  laboratoire     Laboratoire   @relation(fields: [laboratoireId], references: [id], onDelete: Restrict)
+  cedId           String
+  ced             CED           @relation(fields: [cedId], references: [id], onDelete: Restrict)
+  directeurId     String
+  directeur       Utilisateur   @relation("DirecteurSujets", fields: [directeurId], references: [id], onDelete: Restrict)
+  campagneId      String
+  campagne        Campagne      @relation(fields: [campagneId], references: [id], onDelete: Restrict)
+  statut          StatutSujet   @default(BROUILLON)
+  motifRefus      String?       @db.Text
+  dateProposition DateTime      @default(now())
+  datePublication DateTime?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  choixCandidats  ChoixSujet[]
+  preselections   Preselection[]
+  entretiens      Entretien[]
+  evaluations     Evaluation[]
+  inscriptions    Inscription[]
+  doctorants      Doctorant[]
+
+  @@index([statut])
+  @@index([laboratoireId])
+  @@index([cedId])
+  @@index([directeurId])
+  @@index([categorieId])
+}
+
+model Candidature {
+  id                   String            @id @default(cuid())
+  reference            String            @unique @db.VarChar(40)
+  candidatId           String
+  candidat             Utilisateur       @relation(fields: [candidatId], references: [id], onDelete: Cascade)
+  campagneId           String
+  campagne             Campagne          @relation(fields: [campagneId], references: [id], onDelete: Restrict)
+  statut               StatutCandidature @default(BROUILLON)
+  nom                  String            @db.VarChar(120)
+  prenom               String            @db.VarChar(120)
+  email                String            @db.VarChar(191)
+  telephone            String            @db.VarChar(40)
+  dateNaissance        String            @db.VarChar(20)
+  adresse              String            @db.VarChar(255)
+  diplome              String            @db.VarChar(191)
+  etablissementOrigine String            @db.VarChar(191)
+  specialite           String            @db.VarChar(191)
+  lettreMotivation     String?           @db.Text
+  dateSoumission       DateTime?
+  createdAt            DateTime          @default(now())
+  updatedAt            DateTime          @updatedAt
+
+  choixSujets          ChoixSujet[]
+  documents            Document[]
+  preselections        Preselection[]
+  entretiens           Entretien[]
+  evaluations          Evaluation[]
+  inscription          Inscription?
+
+  @@unique([candidatId, campagneId])
+  @@index([statut])
+}
+
+model ChoixSujet {
+  id            String      @id @default(cuid())
+  candidatureId String
+  candidature   Candidature @relation(fields: [candidatureId], references: [id], onDelete: Cascade)
+  sujetId       String
+  sujet         SujetThese  @relation(fields: [sujetId], references: [id], onDelete: Cascade)
+  ordrePriorite Int
+
+  @@unique([candidatureId, sujetId])
+  @@unique([candidatureId, ordrePriorite])
+}
+
+model Document {
+  id                      String           @id @default(cuid())
+  proprietaireId          String
+  proprietaire            Utilisateur      @relation("ProprietaireDocuments", fields: [proprietaireId], references: [id], onDelete: Cascade)
+  candidatureId           String?
+  candidature             Candidature?     @relation(fields: [candidatureId], references: [id], onDelete: Cascade)
+  reinscriptionId         String?
+  reinscription           Reinscription?   @relation(fields: [reinscriptionId], references: [id], onDelete: Cascade)
+  typeDocument            String           @db.VarChar(64)
+  nomOriginal             String           @db.VarChar(255)
+  nomStockage             String           @unique @db.VarChar(255)
+  mimeType                String           @db.VarChar(120)
+  tailleOctets            Int
+  cheminRelatif           String           @db.VarChar(512)
+  verifie                 Boolean          @default(false)
+  verifieParId            String?          @db.VarChar(64)
+  commentaireVerification String?          @db.Text
+  createdAt               DateTime         @default(now())
+  rapportsActivite        RapportActivite[]
+
+  @@index([candidatureId])
+  @@index([reinscriptionId])
+}
+
+model Preselection {
+  id               String      @id @default(cuid())
+  candidatureId    String
+  candidature      Candidature @relation(fields: [candidatureId], references: [id], onDelete: Cascade)
+  sujetId          String
+  sujet            SujetThese  @relation(fields: [sujetId], references: [id], onDelete: Cascade)
+  commissionUserId String
+  commissionUser   Utilisateur @relation(fields: [commissionUserId], references: [id])
+  decision         String      @db.VarChar(32)
+  commentaire      String?     @db.Text
+  dateDecision     DateTime    @default(now())
+
+  @@unique([candidatureId, sujetId])
+}
+
+model Entretien {
+  id                String       @id @default(cuid())
+  candidatureId     String
+  candidature       Candidature  @relation(fields: [candidatureId], references: [id], onDelete: Cascade)
+  sujetId           String
+  sujet             SujetThese   @relation(fields: [sujetId], references: [id], onDelete: Cascade)
+  planifieParId     String
+  planifiePar       Utilisateur  @relation("PlanificateurEntretiens", fields: [planifieParId], references: [id])
+  dateEntretien     String       @db.VarChar(20)
+  heureDebut        String       @db.VarChar(10)
+  mode              String       @db.VarChar(32)
+  lieuOuLien        String       @db.VarChar(255)
+  statut            String       @default("PROGRAMME") @db.VarChar(32)
+  convocationPubliee Boolean     @default(true)
+  createdAt         DateTime     @default(now())
+  evaluations       Evaluation[]
+
+  @@index([candidatureId])
+  @@index([sujetId])
+}
+
+model Evaluation {
+  id             String             @id @default(cuid())
+  entretienId    String
+  entretien      Entretien          @relation(fields: [entretienId], references: [id], onDelete: Cascade)
+  candidatureId  String
+  candidature    Candidature        @relation(fields: [candidatureId], references: [id], onDelete: Cascade)
+  sujetId        String
+  sujet          SujetThese         @relation(fields: [sujetId], references: [id], onDelete: Cascade)
+  evaluateurId   String
+  evaluateur     Utilisateur        @relation(fields: [evaluateurId], references: [id])
+  noteSur20      Float
+  commentaire    String             @db.Text
+  decision       DecisionEvaluation
+  resultatPublie Boolean            @default(false)
+  dateEvaluation DateTime           @default(now())
+
+  @@unique([entretienId, evaluateurId])
+}
+
+model Inscription {
+  id                 String            @id @default(cuid())
+  reference          String            @unique @db.VarChar(40)
+  candidatureId      String            @unique
+  candidature        Candidature       @relation(fields: [candidatureId], references: [id], onDelete: Cascade)
+  candidatId         String
+  candidat           Utilisateur       @relation("CandidatInscriptions", fields: [candidatId], references: [id])
+  sujetId            String
+  sujet              SujetThese        @relation(fields: [sujetId], references: [id])
+  laboratoireId      String
+  laboratoire        Laboratoire       @relation(fields: [laboratoireId], references: [id])
+  cedId              String
+  ced                CED               @relation(fields: [cedId], references: [id])
+  anneeUniversitaire String            @db.VarChar(32)
+  statut             StatutInscription @default(EN_ATTENTE_VERIFICATION)
+  dossierVerifie     Boolean           @default(false)
+  commentaireAdmin   String?           @db.Text
+  valideParId        String?           @db.VarChar(64)
+  dateConfirmation   DateTime?
+  createdAt          DateTime          @default(now())
+  doctorant          Doctorant?
+}
+
+model Doctorant {
+  id                     String          @id @default(cuid())
+  utilisateurId          String          @unique
+  utilisateur            Utilisateur     @relation("UserDoctorant", fields: [utilisateurId], references: [id], onDelete: Cascade)
+  inscriptionId          String          @unique
+  inscription            Inscription     @relation(fields: [inscriptionId], references: [id])
+  sujetId                String
+  sujet                  SujetThese      @relation(fields: [sujetId], references: [id])
+  directeurId            String
+  directeur              Utilisateur     @relation("DirecteurDoctorants", fields: [directeurId], references: [id])
+  laboratoireId          String
+  laboratoire            Laboratoire     @relation(fields: [laboratoireId], references: [id])
+  cedId                  String
+  ced                    CED             @relation(fields: [cedId], references: [id])
+  cneOuCodeApogee        String          @unique @db.VarChar(40)
+  anneeDoctorale         Int             @default(1)
+  statut                 String          @default("ACTIF") @db.VarChar(32)
+  datePremiereInscription DateTime       @default(now())
+  reinscriptions         Reinscription[]
+}
+
+model Reinscription {
+  id                  String              @id @default(cuid())
+  reference           String              @unique @db.VarChar(40)
+  doctorantId         String
+  doctorant           Doctorant           @relation(fields: [doctorantId], references: [id], onDelete: Cascade)
+  anneeUniversitaire  String              @db.VarChar(32)
+  anneeDoctoraleVisee Int
+  resumeTravaux       String              @db.Text
+  publications        String?             @db.Text
+  statut              StatutReinscription @default(SOUMISE)
+  createdAt           DateTime            @default(now())
+  updatedAt           DateTime            @updatedAt
+  rapportActivite     RapportActivite?
+  documents           Document[]
+
+  @@unique([doctorantId, anneeUniversitaire])
+}
+
+model RapportActivite {
+  id                String        @id @default(cuid())
+  reinscriptionId   String        @unique
+  reinscription     Reinscription @relation(fields: [reinscriptionId], references: [id], onDelete: Cascade)
+  documentId        String?
+  document          Document?     @relation(fields: [documentId], references: [id], onDelete: SetNull)
+  titre             String        @db.VarChar(255)
+  avancementPourcent Int          @default(0)
+  difficultes       String?       @db.Text
+  perspectives      String?       @db.Text
+  dateDepot         DateTime      @default(now())
+}
+
+model Validation {
+  id             String      @id @default(cuid())
+  cibleType      String      @db.VarChar(40)
+  cibleId        String      @db.VarChar(64)
+  etape          String      @db.VarChar(64)
+  auteurId       String
+  auteur         Utilisateur @relation(fields: [auteurId], references: [id])
+  auteurNom      String      @db.VarChar(191)
+  auteurRole     RoleCode
+  decision       String      @db.VarChar(32)
+  commentaire    String?     @db.Text
+  dateValidation DateTime    @default(now())
+
+  @@index([cibleType, cibleId])
+}
+
+model Notification {
+  id             String      @id @default(cuid())
+  destinataireId String
+  destinataire   Utilisateur @relation(fields: [destinataireId], references: [id], onDelete: Cascade)
+  titre          String      @db.VarChar(191)
+  message        String      @db.Text
+  type           String      @default("INFO") @db.VarChar(32)
+  lien           String      @db.VarChar(255)
+  lue            Boolean     @default(false)
+  createdAt      DateTime    @default(now())
+
+  @@index([destinataireId, lue])
+}
+
+model JournalAudit {
+  id          String       @id @default(cuid())
+  acteurId    String?
+  acteur      Utilisateur? @relation(fields: [acteurId], references: [id], onDelete: SetNull)
+  acteurEmail String       @db.VarChar(191)
+  acteurRole  String       @db.VarChar(64)
+  action      String       @db.VarChar(120)
+  entite      String       @db.VarChar(64)
+  entiteId    String       @db.VarChar(64)
+  details     String?      @db.Text
+  ipAddress   String?      @db.VarChar(64)
+  createdAt   DateTime     @default(now())
+
+  @@index([entite, entiteId])
+  @@index([createdAt])
+}

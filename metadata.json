@@ -1,0 +1,6 @@
+{
+  "name": "GCD USMBA — Gestion du Cycle Doctoral",
+  "description": "Plateforme institutionnelle complète de gestion du cycle doctoral de l'Université Sidi Mohamed Ben Abdellah (USMBA) : sujets de thèse, candidatures, entretiens, inscriptions et réinscriptions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

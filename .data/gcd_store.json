@@ -1,0 +1,786 @@
+{
+  "roles": [
+    {
+      "id": 1,
+      "code": "CANDIDAT",
+      "libelle": "Candidat / Doctorant",
+      "description": "Candidat au cycle doctoral ou doctorant inscrit"
+    },
+    {
+      "id": 2,
+      "code": "DIRECTEUR_THESE",
+      "libelle": "Directeur de thèse",
+      "description": "Professeur encadrant et proposant des sujets de thèse"
+    },
+    {
+      "id": 3,
+      "code": "COMMISSION",
+      "libelle": "Membre de commission",
+      "description": "Commission scientifique de présélection et d'entretien"
+    },
+    {
+      "id": 4,
+      "code": "DIRECTEUR_LABO",
+      "libelle": "Directeur de laboratoire",
+      "description": "Responsable de laboratoire validant les sujets et réinscriptions"
+    },
+    {
+      "id": 5,
+      "code": "DIRECTEUR_CED",
+      "libelle": "Directeur du CED",
+      "description": "Directeur du Centre d'Études Doctorales"
+    },
+    {
+      "id": 6,
+      "code": "ADMIN",
+      "libelle": "Administrateur",
+      "description": "Administrateur système et scolarité doctorale"
+    }
+  ],
+  "ceds": [
+    {
+      "id": "ced-st",
+      "code": "CED-ST",
+      "nom": "Centre d'Études Doctorales — Sciences et Techniques",
+      "description": "Sciences de l'Ingénieur, Informatique, Mathématiques, Physique et Chimie (FSDM & FST Fès).",
+      "directeurId": "usr-ced-1",
+      "createdAt": "2026-10-15T09:00:00.000Z"
+    },
+    {
+      "id": "ced-lsh",
+      "code": "CED-LSH",
+      "nom": "Centre d'Études Doctorales — Sciences Économiques & Juridiques",
+      "description": "Économie, Gestion, Droit Public et Droit Privé (FSJES Fès).",
+      "directeurId": "usr-ced-1",
+      "createdAt": "2026-10-15T09:00:00.000Z"
+    }
+  ],
+  "laboratoires": [
+    {
+      "id": "lab-liian",
+      "code": "LIIAN",
+      "nom": "Laboratoire d'Informatique, Intelligence Artificielle et Analyse Numérique",
+      "etablissement": "Faculté des Sciences Dhar El Mahraz (FSDM)",
+      "cedId": "ced-st",
+      "directeurId": "usr-lab-1",
+      "createdAt": "2026-10-15T09:00:00.000Z"
+    },
+    {
+      "id": "lab-lmsa",
+      "code": "LMSA",
+      "nom": "Laboratoire de Modélisation, Systèmes Intelligents et Automatique",
+      "etablissement": "Faculté des Sciences et Techniques (FST Fès)",
+      "cedId": "ced-st",
+      "directeurId": "usr-lab-1",
+      "createdAt": "2026-10-15T09:00:00.000Z"
+    },
+    {
+      "id": "lab-lerma",
+      "code": "LERMA",
+      "nom": "Laboratoire d'Économie Appliquée et Gouvernance Territoriale",
+      "etablissement": "Faculté des Sciences Juridiques, Économiques et Sociales (FSJES)",
+      "cedId": "ced-lsh",
+      "directeurId": "usr-lab-1",
+      "createdAt": "2026-10-15T09:00:00.000Z"
+    }
+  ],
+  "utilisateurs": [
+    {
+      "id": "usr-cand-1",
+      "email": "candidat.demo@usmba.ac.ma",
+      "nom": "Bennani",
+      "prenom": "Salma",
+      "roleId": 1,
+      "roleCode": "CANDIDAT",
+      "estDoctorant": false,
+      "estCompteDemo": true,
+      "actif": true,
+      "emailVerifie": true,
+      "passwordHash": "$2b$10$69/tEJAJOq08qQiAVyoy0eFIz2UjRtJSAhix4xu6PjnSHcyXfmHLu",
+      "telephone": "+212 6 61 45 89 12",
+      "dateNaissance": "1999-05-14",
+      "adresse": "24 Avenue des FAR, Fès 30000",
+      "diplome": "Master Recherche en Intelligence Artificielle & Data Science",
+      "etablissementOrigine": "Faculté des Sciences Dhar El Mahraz — USMBA",
+      "specialite": "Apprentissage Profond et Vision par Ordinateur",
+      "laboratoireId": null,
+      "cedId": null,
+      "derniereConnexion": "2026-11-18T14:20:00.000Z",
+      "createdAt": "2026-10-15T09:00:00.000Z",
+      "updatedAt": "2026-10-15T09:00:00.000Z"
+    },
+    {
+      "id": "usr-doc-1",
+      "email": "doctorant.demo@usmba.ac.ma",
+      "nom": "Alami",
+      "prenom": "Youssef",
+      "roleId": 1,
+      "roleCode": "CANDIDAT",
+      "estDoctorant": true,
+      "estCompteDemo": true,
+      "actif": true,
+      "emailVerifie": true,
+      "passwordHash": "$2b$10$lv60aBf7ZOqpYi7PpgkvzullEhu.Q32KNzU/6zxkQby/9wHABiii.",
+      "telephone": "+212 6 62 34 78 90",
+      "dateNaissance": "1997-11-02",
+      "adresse": "Résidence Atlas, Route d'Immouzzer, Fès",
+      "diplome": "Master Génie Logiciel et Systèmes Distribués",
+      "etablissementOrigine": "FST Fès — USMBA",
+      "specialite": "Sécurité des Systèmes Cloud et Edge Computing",
+      "laboratoireId": "lab-liian",
+      "cedId": "ced-st",
+      "derniereConnexion": "2026-11-19T10:15:00.000Z",
+      "createdAt": "2026-10-15T09:00:00.000Z",
+      "updatedAt": "2026-10-15T09:00:00.000Z"
+    },
+    {
+      "id": "usr-cand-2",
+      "email": "candidat2.demo@usmba.ac.ma",
+      "nom": "Kettani",
+      "prenom": "Amina",
+      "roleId": 1,
+      "roleCode": "CANDIDAT",
+      "estDoctorant": false,
+      "estCompteDemo": true,
+      "actif": true,
+      "emailVerifie": true,
+      "passwordHash": "$2b$10$.7qIlC8aOSE3br.19gNw6.3qB85q8mifp6vqVErbJc.pQmSJnBAFO",
+      "telephone": "+212 6 68 12 33 45",
+      "dateNaissance": "2000-02-19",
+      "adresse": "Quartier Narjiss, Fès",
+      "diplome": "Master Mathématiques Appliquées et Calcul Scientifique",
+      "etablissementOrigine": "FSDM — USMBA",
+      "specialite": "Optimisation Stochastique",
+      "laboratoireId": null,
+      "cedId": null,
+      "derniereConnexion": "2026-11-17T16:40:00.000Z",
+      "createdAt": "2026-10-15T09:00:00.000Z",
+      "updatedAt": "2026-10-15T09:00:00.000Z"
+    },
+    {
+      "id": "usr-dir-1",
+      "email": "directeur.demo@usmba.ac.ma",
+      "nom": "El Idrissi",
+      "prenom": "Pr. Karim",
+      "roleId": 2,
+      "roleCode": "DIRECTEUR_THESE",
+      "estDoctorant": false,
+      "estCompteDemo": true,
+      "actif": true,
+      "emailVerifie": true,
+      "passwordHash": "$2b$10$40VtEpMGcue9x10udNbxVuEHcs9S6oKPIHhCMsnbRR3C1NAiBpX3O",
+      "telephone": "+212 6 61 90 11 22",
+      "specialite": "Intelligence Artificielle & Systèmes Distribués",
+      "laboratoireId": "lab-liian",
+      "cedId": "ced-st",
+      "derniereConnexion": "2026-11-19T08:45:00.000Z",
+      "createdAt": "2026-10-15T09:00:00.000Z",
+      "updatedAt": "2026-10-15T09:00:00.000Z"
+    },
+    {
+      "id": "usr-com-1",
+      "email": "commission.demo@usmba.ac.ma",
+      "nom": "Tazi",
+      "prenom": "Pr. Nadia",
+      "roleId": 3,
+      "roleCode": "COMMISSION",
+      "estDoctorant": false,
+      "estCompteDemo": true,
+      "actif": true,
+      "emailVerifie": true,
+      "passwordHash": "$2b$10$PIvDPtquSWVq7UO9Q8lWHO/.pY/xQSxKzDnPjrcFNUb07A.od6Ma6",
+      "telephone": "+212 6 61 55 77 88",
+      "specialite": "Traitement du Langage Naturel & Science des Données",
+      "laboratoireId": "lab-liian",
+      "cedId": "ced-st",
+      "derniereConnexion": "2026-11-19T09:10:00.000Z",
+      "createdAt": "2026-10-15T09:00:00.000Z",
+      "updatedAt": "2026-10-15T09:00:00.000Z"
+    },
+    {
+      "id": "usr-lab-1",
+      "email": "labo.demo@usmba.ac.ma",
+      "nom": "Berrada",
+      "prenom": "Pr. Hassan",
+      "roleId": 4,
+      "roleCode": "DIRECTEUR_LABO",
+      "estDoctorant": false,
+      "estCompteDemo": true,
+      "actif": true,
+      "emailVerifie": true,
+      "passwordHash": "$2b$10$b49YUpHF1HHP7CjkOti99eYI8RXX0oMdRoEtnH3tDwWLT9Em2ssEe",
+      "telephone": "+212 6 61 20 30 40",
+      "specialite": "Réseaux, IoT et Architectures Distribuées",
+      "laboratoireId": "lab-liian",
+      "cedId": "ced-st",
+      "derniereConnexion": "2026-11-18T17:00:00.000Z",
+      "createdAt": "2026-10-15T09:00:00.000Z",
+      "updatedAt": "2026-10-15T09:00:00.000Z"
+    },
+    {
+      "id": "usr-ced-1",
+      "email": "ced.demo@usmba.ac.ma",
+      "nom": "Chraïbi",
+      "prenom": "Pr. Fatima",
+      "roleId": 5,
+      "roleCode": "DIRECTEUR_CED",
+      "estDoctorant": false,
+      "estCompteDemo": true,
+      "actif": true,
+      "emailVerifie": true,
+      "passwordHash": "$2b$10$tBjQ8JLguXjt.IK/ihG2RegSzK8.hsZqbt1P1vW01NbY4X0C0XxX6",
+      "telephone": "+212 6 61 00 44 55",
+      "specialite": "Direction du CED Sciences et Techniques",
+      "laboratoireId": null,
+      "cedId": "ced-st",
+      "derniereConnexion": "2026-11-19T11:30:00.000Z",
+      "createdAt": "2026-10-15T09:00:00.000Z",
+      "updatedAt": "2026-10-15T09:00:00.000Z"
+    },
+    {
+      "id": "usr-admin-1",
+      "email": "admin.demo@usmba.ac.ma",
+      "nom": "Karimi",
+      "prenom": "Mehdi",
+      "roleId": 6,
+      "roleCode": "ADMIN",
+      "estDoctorant": false,
+      "estCompteDemo": true,
+      "actif": true,
+      "emailVerifie": true,
+      "passwordHash": "$2b$10$/UKbV3g8IyZF5FcDv0GS0OeczktgYrk0ia432d/7D41HWfLnB8Eny",
+      "telephone": "+212 5 35 60 82 14",
+      "specialite": "Administration Scolarité Doctorale USMBA",
+      "laboratoireId": null,
+      "cedId": null,
+      "derniereConnexion": "2026-11-20T08:00:00.000Z",
+      "createdAt": "2026-10-15T09:00:00.000Z",
+      "updatedAt": "2026-10-15T09:00:00.000Z"
+    }
+  ],
+  "campagnes": [
+    {
+      "id": "camp-2026",
+      "code": "DOC-2026-2027",
+      "titre": "Campagne d'admission doctorale 2026–2027",
+      "anneeUniversitaire": "2026-2027",
+      "dateOuverture": "2026-10-01T00:00:00.000Z",
+      "dateCloture": "2026-12-20T23:59:59.000Z",
+      "statut": "OUVERTE",
+      "maxChoixSujets": 3,
+      "createdAt": "2026-10-15T09:00:00.000Z"
+    },
+    {
+      "id": "camp-2025",
+      "code": "DOC-2025-2026",
+      "titre": "Campagne d'admission doctorale 2025–2026",
+      "anneeUniversitaire": "2025-2026",
+      "dateOuverture": "2025-09-15T00:00:00.000Z",
+      "dateCloture": "2025-11-30T23:59:59.000Z",
+      "statut": "CLOTUREE",
+      "maxChoixSujets": 3,
+      "createdAt": "2025-09-10T08:00:00.000Z"
+    }
+  ],
+  "categories": [
+    {
+      "id": "cat-ia",
+      "code": "IA-DS",
+      "nom": "Intelligence Artificielle & Science des Données",
+      "description": "Apprentissage automatique, vision par ordinateur, TALN et fouille de données massives.",
+      "createdAt": "2026-10-15T09:00:00.000Z"
+    },
+    {
+      "id": "cat-sec",
+      "code": "CYB-RES",
+      "nom": "Cybersécurité, Cloud & Systèmes Distribués",
+      "description": "Sécurité des infrastructures critiques, blockchain, edge computing et réseaux 5G/6G.",
+      "createdAt": "2026-10-15T09:00:00.000Z"
+    },
+    {
+      "id": "cat-math",
+      "code": "MATH-APP",
+      "nom": "Mathématiques Appliquées & Modélisation",
+      "description": "Analyse numérique, équations aux dérivées partielles, optimisation et calcul scientifique.",
+      "createdAt": "2026-10-15T09:00:00.000Z"
+    },
+    {
+      "id": "cat-eco",
+      "code": "ECO-GOUV",
+      "nom": "Économie Numérique & Gouvernance Territoriale",
+      "description": "Transformation digitale des organisations, finance durable et politiques publiques.",
+      "createdAt": "2026-10-15T09:00:00.000Z"
+    }
+  ],
+  "sujets": [
+    {
+      "id": "suj-1",
+      "reference": "TH-2026-001",
+      "titre": "Apprentissage fédéré préservant la confidentialité pour le diagnostic médical multimodal",
+      "description": "Conception d'architectures d'apprentissage fédéré robustes aux données non-IID entre hôpitaux universitaires, intégrant la confidentialité différentielle et le chiffrement homomorphe léger pour l'imagerie médicale.",
+      "motsCles": "Apprentissage Fédéré, Imagerie Médicale, Confidentialité Différentielle, PyTorch",
+      "prerequis": "Master en Informatique ou IA, solides compétences en Python, Deep Learning et statistiques.",
+      "categorieId": "cat-ia",
+      "laboratoireId": "lab-liian",
+      "cedId": "ced-st",
+      "directeurId": "usr-dir-1",
+      "campagneId": "camp-2026",
+      "statut": "PUBLIE",
+      "dateProposition": "2026-10-03T10:00:00.000Z",
+      "datePublication": "2026-10-12T15:00:00.000Z",
+      "createdAt": "2026-10-03T10:00:00.000Z",
+      "updatedAt": "2026-10-12T15:00:00.000Z"
+    },
+    {
+      "id": "suj-2",
+      "reference": "TH-2026-002",
+      "titre": "Détection proactive des cyberattaques Zero-Day dans les réseaux IoT industriels via GNN",
+      "description": "Développement de modèles basés sur les Graph Neural Networks (GNN) pour la modélisation temporelle du trafic réseau IoT et l'identification en temps réel des anomalies comportementales.",
+      "motsCles": "Cybersécurité, Graph Neural Networks, IoT Industriel, Détection d'Intrusions",
+      "prerequis": "Master en Réseaux, Sécurité ou Informatique ; maîtrise de Linux et analyse réseau.",
+      "categorieId": "cat-sec",
+      "laboratoireId": "lab-liian",
+      "cedId": "ced-st",
+      "directeurId": "usr-dir-1",
+      "campagneId": "camp-2026",
+      "statut": "PUBLIE",
+      "dateProposition": "2026-10-04T11:30:00.000Z",
+      "datePublication": "2026-10-14T09:00:00.000Z",
+      "createdAt": "2026-10-04T11:30:00.000Z",
+      "updatedAt": "2026-10-14T09:00:00.000Z"
+    },
+    {
+      "id": "suj-3",
+      "reference": "TH-2026-003",
+      "titre": "Modélisation numérique hybride physique-IA pour la gestion durable des ressources hydriques du bassin du Sebou",
+      "description": "Couplage des solveurs d'équations hydrologiques avec des réseaux de neurones informés par la physique (PINNs) pour la prévision des crues et du stress hydrique dans la région Fès-Meknès.",
+      "motsCles": "PINNs, Modélisation Hydrologique, Calcul Scientifique, Bassin du Sebou",
+      "prerequis": "Master Mathématiques Appliquées ou Mécanique des Fluides Numérique.",
+      "categorieId": "cat-math",
+      "laboratoireId": "lab-lmsa",
+      "cedId": "ced-st",
+      "directeurId": "usr-dir-1",
+      "campagneId": "camp-2026",
+      "statut": "PUBLIE",
+      "dateProposition": "2026-10-05T14:00:00.000Z",
+      "datePublication": "2026-10-16T11:00:00.000Z",
+      "createdAt": "2026-10-05T14:00:00.000Z",
+      "updatedAt": "2026-10-16T11:00:00.000Z"
+    },
+    {
+      "id": "suj-4",
+      "reference": "TH-2026-004",
+      "titre": "Grands modèles de langage multilingues adaptés à l'arabe standard et au darija pour l'e-gouvernance",
+      "description": "Pré-entraînement continu et alignement par instructions de modèles LLM compacts pour le traitement automatisé de documents administratifs bilingues arabe-français.",
+      "motsCles": "LLM, TALN, Arabe, Darija, Alignement, E-Gouvernance",
+      "prerequis": "Master IA/TALN, expérience en Transformers et HuggingFace.",
+      "categorieId": "cat-ia",
+      "laboratoireId": "lab-liian",
+      "cedId": "ced-st",
+      "directeurId": "usr-dir-1",
+      "campagneId": "camp-2026",
+      "statut": "VALIDE_LABO",
+      "dateProposition": "2026-11-02T09:15:00.000Z",
+      "createdAt": "2026-11-02T09:15:00.000Z",
+      "updatedAt": "2026-11-10T16:30:00.000Z"
+    },
+    {
+      "id": "suj-5",
+      "reference": "TH-2026-005",
+      "titre": "Orchestration résiliente de microservices Edge-Cloud pour la télémédecine rurale",
+      "description": "Conception d'algorithmes d'ordonnancement multi-objectif garantissant la latence critique et la tolérance aux pannes intermittentes dans les zones rurales.",
+      "motsCles": "Edge Computing, Kubernetes, Microservices, Ordonnancement",
+      "prerequis": "Master Génie Logiciel ou Systèmes Distribués.",
+      "categorieId": "cat-sec",
+      "laboratoireId": "lab-liian",
+      "cedId": "ced-st",
+      "directeurId": "usr-dir-1",
+      "campagneId": "camp-2026",
+      "statut": "EN_ATTENTE_VALIDATION",
+      "dateProposition": "2026-11-14T10:20:00.000Z",
+      "createdAt": "2026-11-14T10:20:00.000Z",
+      "updatedAt": "2026-11-14T10:20:00.000Z"
+    }
+  ],
+  "candidatures": [
+    {
+      "id": "cand-1",
+      "reference": "CAND-2026-0142",
+      "candidatId": "usr-cand-1",
+      "campagneId": "camp-2026",
+      "statut": "SOUMISE",
+      "nom": "Bennani",
+      "prenom": "Salma",
+      "email": "candidat.demo@usmba.ac.ma",
+      "telephone": "+212 6 61 45 89 12",
+      "dateNaissance": "1999-05-14",
+      "adresse": "24 Avenue des FAR, Fès 30000",
+      "diplome": "Master Recherche en Intelligence Artificielle & Data Science",
+      "etablissementOrigine": "Faculté des Sciences Dhar El Mahraz — USMBA",
+      "specialite": "Apprentissage Profond et Vision par Ordinateur",
+      "lettreMotivation": "Majore de promotion en Master IA à la FSDM avec une mention Très Bien, je souhaite approfondir mes travaux sur l'apprentissage fédéré appliqué au diagnostic clinique.",
+      "dateSoumission": "2026-11-05T15:40:00.000Z",
+      "createdAt": "2026-11-03T09:00:00.000Z",
+      "updatedAt": "2026-11-05T15:40:00.000Z"
+    },
+    {
+      "id": "cand-2",
+      "reference": "CAND-2026-0148",
+      "candidatId": "usr-cand-2",
+      "campagneId": "camp-2026",
+      "statut": "ADMISE",
+      "nom": "Kettani",
+      "prenom": "Amina",
+      "email": "candidat2.demo@usmba.ac.ma",
+      "telephone": "+212 6 68 12 33 45",
+      "dateNaissance": "2000-02-19",
+      "adresse": "Quartier Narjiss, Fès",
+      "diplome": "Master Mathématiques Appliquées et Calcul Scientifique",
+      "etablissementOrigine": "FSDM — USMBA",
+      "specialite": "Optimisation Stochastique",
+      "lettreMotivation": "Passionnée par le couplage entre équations différentielles et apprentissage profond pour les problématiques hydriques régionales.",
+      "dateSoumission": "2026-10-20T11:20:00.000Z",
+      "createdAt": "2026-10-18T08:30:00.000Z",
+      "updatedAt": "2026-11-15T14:00:00.000Z"
+    }
+  ],
+  "choixSujets": [
+    {
+      "id": "chx-1",
+      "candidatureId": "cand-1",
+      "sujetId": "suj-1",
+      "ordrePriorite": 1
+    },
+    {
+      "id": "chx-2",
+      "candidatureId": "cand-1",
+      "sujetId": "suj-2",
+      "ordrePriorite": 2
+    },
+    {
+      "id": "chx-3",
+      "candidatureId": "cand-2",
+      "sujetId": "suj-3",
+      "ordrePriorite": 1
+    }
+  ],
+  "documents": [
+    {
+      "id": "doc-1",
+      "proprietaireId": "usr-cand-1",
+      "candidatureId": "cand-1",
+      "reinscriptionId": null,
+      "typeDocument": "CV",
+      "nomOriginal": "CV_Salma_Bennani_2026.pdf",
+      "nomStockage": "demo-cv-salma.pdf",
+      "mimeType": "application/pdf",
+      "tailleOctets": 245120,
+      "cheminRelatif": "demo/demo-cv-salma.pdf",
+      "verifie": false,
+      "createdAt": "2026-11-04T10:15:00.000Z"
+    },
+    {
+      "id": "doc-2",
+      "proprietaireId": "usr-cand-1",
+      "candidatureId": "cand-1",
+      "reinscriptionId": null,
+      "typeDocument": "DIPLOME",
+      "nomOriginal": "Diplome_Master_IA_FSDM.pdf",
+      "nomStockage": "demo-diplome-salma.pdf",
+      "mimeType": "application/pdf",
+      "tailleOctets": 512400,
+      "cheminRelatif": "demo/demo-diplome-salma.pdf",
+      "verifie": false,
+      "createdAt": "2026-11-04T10:17:00.000Z"
+    },
+    {
+      "id": "doc-3",
+      "proprietaireId": "usr-cand-2",
+      "candidatureId": "cand-2",
+      "reinscriptionId": null,
+      "typeDocument": "DIPLOME",
+      "nomOriginal": "Attestation_Master_Maths_Amina.pdf",
+      "nomStockage": "demo-diplome-amina.pdf",
+      "mimeType": "application/pdf",
+      "tailleOctets": 389100,
+      "cheminRelatif": "demo/demo-diplome-amina.pdf",
+      "verifie": true,
+      "verifieParId": "usr-admin-1",
+      "commentaireVerification": "Original vérifié conforme.",
+      "createdAt": "2026-10-19T14:00:00.000Z"
+    },
+    {
+      "id": "doc-4",
+      "proprietaireId": "usr-doc-1",
+      "candidatureId": null,
+      "reinscriptionId": "reins-1",
+      "typeDocument": "RAPPORT_ACTIVITE",
+      "nomOriginal": "Rapport_Avancement_These_Youssef_Alami_2026.pdf",
+      "nomStockage": "demo-rapport-youssef.pdf",
+      "mimeType": "application/pdf",
+      "tailleOctets": 842000,
+      "cheminRelatif": "demo/demo-rapport-youssef.pdf",
+      "verifie": true,
+      "createdAt": "2026-11-12T16:00:00.000Z"
+    }
+  ],
+  "preselections": [
+    {
+      "id": "pres-1",
+      "candidatureId": "cand-2",
+      "sujetId": "suj-3",
+      "commissionUserId": "usr-com-1",
+      "decision": "ACCEPTEE",
+      "commentaire": "Excellent dossier académique (mention Très Bien en Master Mathématiques Appliquées).",
+      "dateDecision": "2026-10-28T11:00:00.000Z"
+    }
+  ],
+  "entretiens": [
+    {
+      "id": "ent-1",
+      "candidatureId": "cand-2",
+      "sujetId": "suj-3",
+      "planifieParId": "usr-com-1",
+      "dateEntretien": "2026-11-08",
+      "heureDebut": "10:30",
+      "mode": "PRESENTIEL",
+      "lieuOuLien": "Salle des Séminaires LIIAN — FSDM Fès",
+      "statut": "TERMINE",
+      "convocationPubliee": true,
+      "createdAt": "2026-10-29T09:00:00.000Z"
+    }
+  ],
+  "evaluations": [
+    {
+      "id": "eval-1",
+      "entretienId": "ent-1",
+      "candidatureId": "cand-2",
+      "sujetId": "suj-3",
+      "evaluateurId": "usr-com-1",
+      "noteSur20": 17.5,
+      "commentaire": "Maîtrise remarquable des schémas numériques et excellente clarté dans l'exposé du projet de recherche.",
+      "decision": "ADMIS",
+      "resultatPublie": true,
+      "dateEvaluation": "2026-11-08T12:00:00.000Z"
+    }
+  ],
+  "inscriptions": [
+    {
+      "id": "insc-1",
+      "reference": "INSC-2025-0084",
+      "candidatureId": "cand-seed-old",
+      "candidatId": "usr-doc-1",
+      "sujetId": "suj-2",
+      "laboratoireId": "lab-liian",
+      "cedId": "ced-st",
+      "anneeUniversitaire": "2025-2026",
+      "statut": "CONFIRMEE",
+      "dossierVerifie": true,
+      "commentaireAdmin": "Inscription administrative validée après dépôt du dossier physique complet.",
+      "valideParId": "usr-admin-1",
+      "dateConfirmation": "2025-12-05T10:30:00.000Z",
+      "createdAt": "2025-11-28T09:00:00.000Z"
+    },
+    {
+      "id": "insc-2",
+      "reference": "INSC-2026-0019",
+      "candidatureId": "cand-2",
+      "candidatId": "usr-cand-2",
+      "sujetId": "suj-3",
+      "laboratoireId": "lab-lmsa",
+      "cedId": "ced-st",
+      "anneeUniversitaire": "2026-2027",
+      "statut": "EN_ATTENTE_VERIFICATION",
+      "dossierVerifie": false,
+      "commentaireAdmin": "En attente de vérification finale par le service de la scolarité doctorale.",
+      "createdAt": "2026-11-15T14:05:00.000Z"
+    }
+  ],
+  "doctorants": [
+    {
+      "id": "doc-prof-1",
+      "utilisateurId": "usr-doc-1",
+      "inscriptionId": "insc-1",
+      "sujetId": "suj-2",
+      "directeurId": "usr-dir-1",
+      "laboratoireId": "lab-liian",
+      "cedId": "ced-st",
+      "cneOuCodeApogee": "USMBA-DOC-250084",
+      "anneeDoctorale": 1,
+      "statut": "ACTIF",
+      "datePremiereInscription": "2025-12-05T10:30:00.000Z"
+    }
+  ],
+  "reinscriptions": [
+    {
+      "id": "reins-1",
+      "reference": "REINS-2026-0031",
+      "doctorantId": "doc-prof-1",
+      "anneeUniversitaire": "2026-2027",
+      "anneeDoctoraleVisee": 2,
+      "resumeTravaux": "État de l'art complet sur la détection d'intrusions par GNN dans les réseaux IoT. Constitution du jeu de données de référence et publication d'un article de conférence IEEE.",
+      "publications": "Y. Alami, K. El Idrissi, \"Temporal Graph Learning for IIoT Anomaly Detection\", IEEE NetSoft 2026.",
+      "statut": "SOUMISE",
+      "createdAt": "2026-11-12T16:05:00.000Z",
+      "updatedAt": "2026-11-12T16:05:00.000Z"
+    }
+  ],
+  "rapportsActivite": [
+    {
+      "id": "rap-1",
+      "reinscriptionId": "reins-1",
+      "documentId": "doc-4",
+      "titre": "Rapport annuel d'avancement — 1ère année de thèse",
+      "avancementPourcent": 42,
+      "difficultes": "Acquisition de traces réseau industrielles labellisées haute fréquence.",
+      "perspectives": "Soumission d'un article de revue Q1 et passage à l'optimisation embarquée.",
+      "dateDepot": "2026-11-12T16:05:00.000Z"
+    }
+  ],
+  "validations": [
+    {
+      "id": "val-1",
+      "cibleType": "SUJET",
+      "cibleId": "suj-1",
+      "etape": "VALIDATION_LABO",
+      "auteurId": "usr-lab-1",
+      "auteurNom": "Pr. Hassan Berrada",
+      "auteurRole": "DIRECTEUR_LABO",
+      "decision": "VALIDE",
+      "commentaire": "Sujet conforme aux axes prioritaires du LIIAN.",
+      "dateValidation": "2026-10-08T10:00:00.000Z"
+    },
+    {
+      "id": "val-2",
+      "cibleType": "SUJET",
+      "cibleId": "suj-1",
+      "etape": "VALIDATION_CED",
+      "auteurId": "usr-ced-1",
+      "auteurNom": "Pr. Fatima Chraïbi",
+      "auteurRole": "DIRECTEUR_CED",
+      "decision": "VALIDE_ET_PUBLIE",
+      "commentaire": "Validé par le conseil du CED Sciences et Techniques.",
+      "dateValidation": "2026-10-12T15:00:00.000Z"
+    },
+    {
+      "id": "val-3",
+      "cibleType": "SUJET",
+      "cibleId": "suj-4",
+      "etape": "VALIDATION_LABO",
+      "auteurId": "usr-lab-1",
+      "auteurNom": "Pr. Hassan Berrada",
+      "auteurRole": "DIRECTEUR_LABO",
+      "decision": "VALIDE",
+      "commentaire": "Validation favorable du laboratoire LIIAN. Transmis au CED.",
+      "dateValidation": "2026-11-10T16:30:00.000Z"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "notif-1",
+      "destinataireId": "usr-cand-1",
+      "titre": "Candidature enregistrée",
+      "message": "Votre candidature CAND-2026-0142 a bien été transmise à la commission scientifique.",
+      "type": "INFO",
+      "lien": "/candidatures",
+      "lue": false,
+      "createdAt": "2026-11-05T15:41:00.000Z"
+    },
+    {
+      "id": "notif-2",
+      "destinataireId": "usr-com-1",
+      "titre": "Nouvelle candidature à examiner",
+      "message": "Le dossier CAND-2026-0142 de Salma Bennani attend une décision de présélection.",
+      "type": "WARNING",
+      "lien": "/commission",
+      "lue": false,
+      "createdAt": "2026-11-05T15:42:00.000Z"
+    },
+    {
+      "id": "notif-3",
+      "destinataireId": "usr-lab-1",
+      "titre": "Sujet de thèse en attente de validation",
+      "message": "Le sujet TH-2026-005 proposé par Pr. Karim El Idrissi requiert l'avis du laboratoire.",
+      "type": "WARNING",
+      "lien": "/sujets",
+      "lue": false,
+      "createdAt": "2026-11-14T10:22:00.000Z"
+    },
+    {
+      "id": "notif-4",
+      "destinataireId": "usr-ced-1",
+      "titre": "Sujet validé par le laboratoire",
+      "message": "Le sujet TH-2026-004 a été validé par le LIIAN et attend confirmation du CED.",
+      "type": "INFO",
+      "lien": "/sujets",
+      "lue": false,
+      "createdAt": "2026-11-10T16:31:00.000Z"
+    },
+    {
+      "id": "notif-5",
+      "destinataireId": "usr-dir-1",
+      "titre": "Demande de réinscription à examiner",
+      "message": "Le doctorant Youssef Alami a soumis son rapport d'activité et sa demande de réinscription en 2e année.",
+      "type": "INFO",
+      "lien": "/reinscriptions",
+      "lue": false,
+      "createdAt": "2026-11-12T16:06:00.000Z"
+    },
+    {
+      "id": "notif-6",
+      "destinataireId": "usr-admin-1",
+      "titre": "Inscription administrative à confirmer",
+      "message": "La candidate admise Amina Kettani (INSC-2026-0019) est en attente de validation administrative.",
+      "type": "WARNING",
+      "lien": "/inscriptions",
+      "lue": false,
+      "createdAt": "2026-11-15T14:06:00.000Z"
+    }
+  ],
+  "journauxAudit": [
+    {
+      "id": "aud-1",
+      "acteurId": "usr-ced-1",
+      "acteurEmail": "ced.demo@usmba.ac.ma",
+      "acteurRole": "DIRECTEUR_CED",
+      "action": "PUBLICATION_SUJET",
+      "entite": "SujetThese",
+      "entiteId": "suj-1",
+      "details": "Validation CED et publication du sujet TH-2026-001.",
+      "createdAt": "2026-10-12T15:00:00.000Z"
+    },
+    {
+      "id": "aud-2",
+      "acteurId": "usr-com-1",
+      "acteurEmail": "commission.demo@usmba.ac.ma",
+      "acteurRole": "COMMISSION",
+      "action": "EVALUATION_ENTRETIEN",
+      "entite": "Evaluation",
+      "entiteId": "eval-1",
+      "details": "Note 17.5/20 et décision ADMIS publiée pour CAND-2026-0148.",
+      "createdAt": "2026-11-08T12:00:00.000Z"
+    },
+    {
+      "id": "aud-3",
+      "acteurId": "usr-doc-1",
+      "acteurEmail": "doctorant.demo@usmba.ac.ma",
+      "acteurRole": "CANDIDAT",
+      "action": "SOUMISSION_REINSCRIPTION",
+      "entite": "Reinscription",
+      "entiteId": "reins-1",
+      "details": "Dépôt de la demande de réinscription REINS-2026-0031 en 2ème année.",
+      "createdAt": "2026-11-12T16:05:00.000Z"
+    }
+  ],
+  "config": {
+    "autoriserCandidatsExternes": false,
+    "domaineInstitutionnel": "usmba.ac.ma",
+    "tailleMaxDocumentMo": 10,
+    "justificatifsRequis": [
+      "CV",
+      "DIPLOME",
+      "RELEVE_NOTES",
+      "PIECE_IDENTITE"
+    ]
+  }
+}
