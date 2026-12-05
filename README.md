@@ -31,3 +31,30 @@ Consultez le guide détaillé : [`docs/MYSQL_INSTALLATION.md`](docs/MYSQL_INSTAL
 ## Configuration Google OAuth 2.0 (`@usmba.ac.ma`)
 
 Consultez le guide détaillé : [`docs/GOOGLE_OAUTH_SETUP.md`](docs/GOOGLE_OAUTH_SETUP.md).
+
+## Diagrammes UML et modélisation
+
+### 1. Diagramme de cas d'utilisation — Plateforme GCD
+
+![Diagramme de cas d'utilisation — Plateforme GCD](public/assets/aistudio/image_aa42399c.png)
+
+### 2. Diagramme de classe
+
+![Diagramme de classe — GCD](public/assets/aistudio/image_19856bca.png)
+
+### 3. Diagramme de séquence : Authentification
+
+![Diagramme de séquence : Authentification](public/assets/aistudio/image_9f8f433d.png)
+
+### 4. Diagramme de séquence : Gestion des utilisateurs
+
+![Diagramme de séquence : Gestion des utilisateurs](public/assets/aistudio/image_4060b84d.png)
+
+### 5. Diagramme de séquence : Gestion des catégories
+
+![Diagramme de séquence : Gestion des catégories](public/assets/aistudio/image_d4e0b56a.png)
+
+### 6. Diagramme de séquence : Gestion des produits
+
+![Diagramme de séquence : Gestion des produits](public/assets/aistudio/image_8a9a365f.png)
+
